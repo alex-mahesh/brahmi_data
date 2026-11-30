@@ -1,0 +1,15 @@
+
+conda activate rclone
+
+####### downloading the 4 rat samples ##########
+
+rclone copy "gdrive,root_folder_id=1xsAzCeykqf9Tcvd0dP_T2Iq_5xcC66pQ:" /home/alex/illumina_WGS/01_rawdata \
+  --include "K2_S188_L006_R1_001.fastq.gz" \
+  --include "K2_S188_L006_R2_001.fastq.gz" \
+  --include "R2_S186_L006_R1_001.fastq.gz" \
+  --include "R2_S186_L006_R2_001.fastq.gz" \
+  --include "RR12_S187_L006_R1_001.fastq.gz" \
+  --include "RR12_S187_L006_R2_001.fastq.gz" \
+  --include "T12_S202_L008_R1_001.fastq.gz" \
+  --include "T12_S202_L008_R2_001.fastq.gz" \
+  -P
