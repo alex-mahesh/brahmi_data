@@ -6,3 +6,44 @@ conda activate aria2
 
 # dowloading the refernce genome using aria2
 aria2c -x 8 -s 8 https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/011/064/425/GCF_011064425.1_Rrattus_CSIRO_v1/GCF_011064425.1_Rrattus_CSIRO_v1_genomic.fna.gz
+
+############### unzipping the genome file ##############
+
+gunzip GCF_011064425.1_Rrattus_CSIRO_v1_genomic.fna.gz
+ // to unzip the genomic file
+// we get a .fna file. The initial .fna.gz file is replaced
+#checking if the downloaded genome is good
+ls -lh GCF_011064425.1_Rrattus_CSIRO_v1_genomic.fna
+ // this gives us the size of the file, we can check it to figure out if the whole genome has been downloaded.
+
+################ indexing the refernce genome ###############################
+
+bwa index GCF_011064425.1_Rrattus_CSIRO_v1_genomic.fna
+
+/////////////////
+GCF_011064425.1_Rrattus_CSIRO_v1_genomic.fna      GCF_011064425.1_Rrattus_CSIRO_v1_genomic.fna.ann  GCF_011064425.1_Rrattus_CSIRO_v1_genomic.fna.pac
+GCF_011064425.1_Rrattus_CSIRO_v1_genomic.fna.amb  GCF_011064425.1_Rrattus_CSIRO_v1_genomic.fna.bwt  GCF_011064425.1_Rrattus_CSIRO_v1_genomic.fna.sa
+
+these files get generated
+
+############# mapping the reference genome #########################
+
+conda activate bwa
+
+for file1 in ../3_trimmed/*_R1_001_val_1.fq.gz; do
+
+    file2=${file1/_R1_001_val_1.fq.gz/_R2_001_val_2.fq.gz}
+
+    sample_name=$(basename "$file1" _R1_001_val_1.fq.gz)
+
+    echo "Mapping $sample_name..."
+
+    bwa mem \
+        GCF_011064425.1_Rrattus_CSIRO_v1_genomic.fna \
+        "$file1" \
+        "$file2" \
+        > "${sample_name}_aligned_reads.sam"
+
+done
+
+
