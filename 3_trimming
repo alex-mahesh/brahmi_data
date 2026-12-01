@@ -1,0 +1,12 @@
+## activating trim-galore ##
+conda activate trim-galore
+
+## carrying out trimming for all files ##
+
+
+for file in *_R1_*.fastq.gz; do
+    trim_galore --paired \
+        --cores 8 \
+        --output_dir /home/alex/illumina_WGS/3_trimmed \
+        "$file" "${file/_R1_/_R2_}"
+done
