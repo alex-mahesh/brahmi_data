@@ -1,0 +1,18 @@
+
+## doing the fastqc of the trimmed reads ##
+
+fastqc *.fq.gz -o ../4_trimmed_fastqc -t 8
+
+// the fastqc files will be stored in a folder named- 4_trimmed_fastqc
+
+## to do multiqc for all samples ##
+
+conda activate multiqc
+
+multiqc . -o ...
+
+
+### Downloading the the multiqc report #####
+scp alex@10.58.98.103:/home/alex/brahmi_data/4_trimmed_fastqc/multiqc_report.html .
+
+scp alex@10.58.98.103:/home/alex/brahmi_data/2_fastqc/multiqc_report.html .
