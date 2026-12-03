@@ -47,3 +47,46 @@ for file1 in ../3_trimmed/*_R1_001_val_1.fq.gz; do
 done
 
 
+################################################## creating sorted bam files for all sam files ################################
+
+for file in *.sam; do
+    sample="${file%.sam}"
+
+    echo "Processing $sample"
+
+    # Add read groups
+    samtools addreplacerg \
+        -r "ID:${sample}" \
+        -r "LB:${sample}" \
+        -r "PL:ILLUMINA" \
+        -r "PU:${sample}" \
+        -r "SM:${sample}" \
+        -o "${sample}_RG.bam" "$file" || continue
+
+    # Sort BAM by genomic coordinates
+    samtools sort -@ 4 \
+        -o "${sample}_sorted.bam" \
+        "${sample}_RG.bam" || continue
+
+    # Remove intermediate BAM only after successful sorting
+    rm "${sample}_RG.bam"
+
+    echo "Completed $sample"
+done
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
