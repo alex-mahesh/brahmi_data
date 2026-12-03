@@ -74,7 +74,19 @@ for file in *.sam; do
     echo "Completed $sample"
 done
 
+##################################################### estimating coverage using qualimap ########################################
+// we are estimating the coverage without removing the duplicataes and indexing the bam files
 
+for file in *_aligned_reads_sorted.bam; do
+    base=${file%_aligned_reads_sorted.bam}
+
+    qualimap bamqc \
+        -bam "$file" \
+        -outdir "qualimap_results_${base}" \
+        -outformat HTML \
+        --java-mem-size=8G \
+        -nt 8
+done
 
 
 
